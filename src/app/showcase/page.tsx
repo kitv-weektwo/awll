@@ -106,7 +106,7 @@ export default function ShowcasePage() {
       </Button>
 
       {/* Showcase Carousel */}
-      <section className="py-24 px-4 md:px-8 lg:px-16 overflow-hidden">
+      <section className="py-24 px-4 md:px-8 lg:px-16">
         <div className="max-w-7xl mx-auto text-center mb-12">
           <h1 className="font-headline text-5xl font-bold">Live Showcase</h1>
           <p className="mt-2 text-xl text-muted-foreground">
@@ -128,34 +128,30 @@ export default function ShowcasePage() {
               const dist = Math.abs(selectedIndex - index);
               const loopedDistance = Math.min(dist, totalSlides - dist);
 
-              let blurAmount = 16;
-              let scale = "scale-75";
-              let zIndex = "z-0";
+              let blurAmount = 8;
+              let zIndex = "z-10";
               let shadow = "shadow-lg";
-              let heightClass = "h-1/2";
-              let opacity = "opacity-50";
+              let heightClass = "h-4/6";
+              let opacity = "opacity-70";
 
-              if (loopedDistance === 0) {
+              if (loopedDistance === 0) { // center
                 blurAmount = 0;
-                scale = "scale-100";
                 zIndex = "z-30";
-                shadow = "shadow-2xl";
+                shadow = "shadow-2xl drop-shadow-2xl";
                 heightClass = "h-full";
                 opacity = "opacity-100";
-              } else if (loopedDistance === 1) {
-                blurAmount = 4;
-                scale = "scale-90";
+              } else if (loopedDistance === 1) { // 2nd layer
+                blurAmount = 2;
                 zIndex = "z-20";
-                shadow = "shadow-xl";
+                shadow = "shadow-xl drop-shadow-xl";
                 heightClass = "h-5/6";
                 opacity = "opacity-90";
-              } else if (loopedDistance === 2) {
-                blurAmount = 8;
-                scale = "scale-80";
+              } else if (loopedDistance === 2) { // 3rd layer
+                blurAmount = 4;
                 zIndex = "z-10";
                 shadow = "shadow-lg";
                 heightClass = "h-4/6";
-                opacity = "opacity-70";
+                opacity = "opacity-80";
               }
 
               return (
@@ -166,9 +162,8 @@ export default function ShowcasePage() {
                   <div className="p-1 h-full flex items-center justify-center">
                     <div
                       className={cn(
-                        "relative aspect-[3/4] transition-all duration-500 ease-in-out transform",
+                        "relative w-full transition-all duration-500 ease-in-out",
                         heightClass,
-                        scale,
                         zIndex,
                         shadow,
                         opacity
