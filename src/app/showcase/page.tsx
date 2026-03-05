@@ -39,6 +39,7 @@ export default function ShowcasePage() {
     onSelect(); // Set initial index
 
     const interval = setInterval(() => {
+      if (document.hidden) return;
       if (carouselApi.canScrollNext()) {
         carouselApi.scrollNext();
       } else {
@@ -127,34 +128,34 @@ export default function ShowcasePage() {
               const dist = Math.abs(selectedIndex - index);
               const loopedDistance = Math.min(dist, totalSlides - dist);
 
-              let blurAmount = 8;
+              let blurAmount = 16;
               let scale = "scale-75";
               let zIndex = "z-0";
               let shadow = "shadow-lg";
-              let heightClass = "h-4/6";
-              let opacity = "opacity-80";
+              let heightClass = "h-1/2";
+              let opacity = "opacity-50";
 
               if (loopedDistance === 0) {
                 blurAmount = 0;
-                scale = "scale-110";
-                zIndex = "z-20";
+                scale = "scale-100";
+                zIndex = "z-30";
                 shadow = "shadow-2xl";
                 heightClass = "h-full";
                 opacity = "opacity-100";
               } else if (loopedDistance === 1) {
-                blurAmount = 2;
-                scale = "scale-100";
-                zIndex = "z-10";
-                shadow = "shadow-xl";
-                heightClass = "h-5/6";
-                opacity = "opacity-100";
-              } else if (loopedDistance === 2) {
                 blurAmount = 4;
                 scale = "scale-90";
-                zIndex = "z-0";
+                zIndex = "z-20";
+                shadow = "shadow-xl";
+                heightClass = "h-5/6";
+                opacity = "opacity-90";
+              } else if (loopedDistance === 2) {
+                blurAmount = 8;
+                scale = "scale-80";
+                zIndex = "z-10";
                 shadow = "shadow-lg";
                 heightClass = "h-4/6";
-                opacity = "opacity-90";
+                opacity = "opacity-70";
               }
 
               return (
