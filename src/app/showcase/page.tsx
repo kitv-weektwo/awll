@@ -119,39 +119,32 @@ export default function ShowcasePage() {
           opts={{
             loop: true,
             align: "center",
-            slidesToScroll: 1,
           }}
         >
-          <CarouselContent className="h-[450px] flex items-center">
+          <CarouselContent className="h-[500px] flex items-center">
             {carouselImages.map((image, index) => {
               const totalSlides = carouselImages.length;
               const dist = Math.abs(selectedIndex - index);
               const loopedDistance = Math.min(dist, totalSlides - dist);
 
-              let blurAmount = 8;
-              let zIndex = "z-10";
-              let shadow = "shadow-lg";
-              let heightClass = "h-4/6";
-              let opacity = "opacity-70";
-
+              let zIndex = 'z-10';
+              let heightClass = 'h-3/4';
+              let shadow = 'shadow-lg';
+              let blurAmount = 4;
+              let opacity = 'opacity-70'
+              
               if (loopedDistance === 0) { // center
-                blurAmount = 0;
-                zIndex = "z-30";
-                shadow = "shadow-2xl drop-shadow-2xl";
-                heightClass = "h-full";
-                opacity = "opacity-100";
+                  zIndex = 'z-30';
+                  heightClass = 'h-full';
+                  shadow = 'shadow-2xl';
+                  blurAmount = 0;
+                  opacity = 'opacity-100';
               } else if (loopedDistance === 1) { // 2nd layer
-                blurAmount = 2;
-                zIndex = "z-20";
-                shadow = "shadow-xl drop-shadow-xl";
-                heightClass = "h-5/6";
-                opacity = "opacity-90";
-              } else if (loopedDistance === 2) { // 3rd layer
-                blurAmount = 4;
-                zIndex = "z-10";
-                shadow = "shadow-lg";
-                heightClass = "h-4/6";
-                opacity = "opacity-80";
+                  zIndex = 'z-20';
+                  heightClass = 'h-5/6';
+                  shadow = 'shadow-xl';
+                  blurAmount = 2;
+                  opacity = 'opacity-90';
               }
 
               return (
