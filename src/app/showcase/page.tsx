@@ -121,63 +121,26 @@ export default function ShowcasePage() {
             align: "center",
           }}
         >
-          <CarouselContent className="h-[500px] flex items-center">
-            {carouselImages.map((image, index) => {
-              const totalSlides = carouselImages.length;
-              const dist = Math.abs(selectedIndex - index);
-              const loopedDistance = Math.min(dist, totalSlides - dist);
-
-              let zIndex = 'z-10';
-              let heightClass = 'h-3/4';
-              let shadow = 'shadow-lg';
-              let blurAmount = 4;
-              let opacity = 'opacity-70'
-              
-              if (loopedDistance === 0) { // center
-                  zIndex = 'z-30';
-                  heightClass = 'h-full';
-                  shadow = 'shadow-2xl';
-                  blurAmount = 0;
-                  opacity = 'opacity-100';
-              } else if (loopedDistance === 1) { // 2nd layer
-                  zIndex = 'z-20';
-                  heightClass = 'h-5/6';
-                  shadow = 'shadow-xl';
-                  blurAmount = 2;
-                  opacity = 'opacity-90';
-              }
-
-              return (
-                <CarouselItem
-                  key={image.id}
-                  className="basis-1/2 md:basis-1/3 lg:basis-1/5"
-                >
-                  <div className="p-1 h-full flex items-center justify-center">
-                    <div
-                      className={cn(
-                        "relative w-full transition-all duration-500 ease-in-out",
-                        heightClass,
-                        zIndex,
-                        shadow,
-                        opacity
-                      )}
-                      style={{
-                        filter: `blur(${blurAmount}px)`,
-                      }}
-                    >
-                      <Image
-                        src={image.imageUrl}
-                        alt={image.description}
-                        fill
-                        className="object-cover rounded-xl"
-                        data-ai-hint={image.imageHint}
-                        sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                      />
-                    </div>
+          <CarouselContent className="h-[500px]">
+            {carouselImages.map((image, index) => (
+              <CarouselItem
+                key={image.id}
+                className="basis-1/2 md:basis-1/3 lg:basis-1/5"
+              >
+                <div className="p-1 h-full">
+                  <div className="relative w-full h-full rounded-xl overflow-hidden shadow-lg">
+                    <Image
+                      src={image.imageUrl}
+                      alt={image.description}
+                      fill
+                      className="object-cover"
+                      data-ai-hint={image.imageHint}
+                      sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                    />
                   </div>
-                </CarouselItem>
-              );
-            })}
+                </div>
+              </CarouselItem>
+            ))}
           </CarouselContent>
         </Carousel>
       </section>
