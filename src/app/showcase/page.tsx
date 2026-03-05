@@ -121,37 +121,56 @@ export default function ShowcasePage() {
             slidesToScroll: 1,
           }}
         >
-          <CarouselContent className="-ml-4">
+          <CarouselContent className="h-[450px] flex items-center">
             {carouselImages.map((image, index) => {
               const totalSlides = carouselImages.length;
               const dist = Math.abs(selectedIndex - index);
               const loopedDistance = Math.min(dist, totalSlides - dist);
 
-              let blurAmount = 0;
-              let scale = "scale-90";
+              let blurAmount = 8;
+              let scale = "scale-75";
+              let zIndex = "z-0";
+              let shadow = "shadow-lg";
+              let heightClass = "h-4/6";
+              let opacity = "opacity-80";
+
               if (loopedDistance === 0) {
                 blurAmount = 0;
-                scale = "scale-105 z-10"; // bring to front
+                scale = "scale-110";
+                zIndex = "z-20";
+                shadow = "shadow-2xl";
+                heightClass = "h-full";
+                opacity = "opacity-100";
               } else if (loopedDistance === 1) {
                 blurAmount = 2;
                 scale = "scale-100";
-              } else if (loopedDistance === 2){
+                zIndex = "z-10";
+                shadow = "shadow-xl";
+                heightClass = "h-5/6";
+                opacity = "opacity-100";
+              } else if (loopedDistance === 2) {
                 blurAmount = 4;
-                scale = "scale-95";
-              } else {
-                 blurAmount = 6;
+                scale = "scale-90";
+                zIndex = "z-0";
+                shadow = "shadow-lg";
+                heightClass = "h-4/6";
+                opacity = "opacity-90";
               }
 
               return (
                 <CarouselItem
                   key={image.id}
-                  className="basis-2/3 sm:basis-1/3 lg:basis-1/5 pl-4"
+                  className="basis-1/2 md:basis-1/3 lg:basis-1/5"
                 >
-                  <div className="p-1">
+                  <div className="p-1 h-full flex items-center justify-center">
                     <div
                       className={cn(
                         "relative aspect-[3/4] transition-all duration-500 ease-in-out transform",
-                        scale
+                        heightClass,
+                        scale,
+                        zIndex,
+                        shadow,
+                        opacity
                       )}
                       style={{
                         filter: `blur(${blurAmount}px)`,
@@ -161,9 +180,9 @@ export default function ShowcasePage() {
                         src={image.imageUrl}
                         alt={image.description}
                         fill
-                        className="object-cover rounded-xl shadow-lg"
+                        className="object-cover rounded-xl"
                         data-ai-hint={image.imageHint}
-                        sizes="(max-width: 640px) 66vw, (max-width: 1024px) 33vw, 20vw"
+                        sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 20vw"
                       />
                     </div>
                   </div>
