@@ -1,0 +1,164 @@
+
+"use client";
+
+import * as React from "react";
+import Image from "next/image";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  type CarouselApi,
+} from "@/components/ui/carousel";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { Video, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export default function ShowcasePage() {
+  const [carouselApi, setCarouselApi] = React.useState<CarouselApi>();
+  const [focusMode, setFocusMode] = React.useState(false);
+  const [focusedGridItem, setFocusedGridItem] = React.useState<number | null>(null);
+  const [showVideoPlayer, setShowVideoPlayer] = React.useState(false);
+
+  const carouselImages = PlaceHolderImages.filter((img) => img.id.startsWith("showcase-carousel-"));
+  const gridImages = PlaceHolderImages.filter((img) => img.id.startsWith("showcase-grid-"));
+
+  // Carousel autoplay
+  React.useEffect(() => {
+    if (!carouselApi) return;
+    const interval = setInterval(() => {
+      if (carouselApi.canScrollNext()) {
+        carouselApi.scrollNext();
+      } else {
+        carouselApi.scrollTo(0);
+      }
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [carouselApi]);
+  
+  // Focus mode logic
+  React.useEffect(() => {
+    let interval: NodeJS.Timeout | undefined;
+    if (focusMode) {
+      interval = setInterval(() => {
+        const randomIndex = Math.floor(Math.random() * gridImages.length);
+        setFocusedGridItem(randomIndex);
+      }, 4000);
+    } else {
+      setFocusedGridItem(null);
+    }
+    return () => {
+      if(interval) clearInterval(interval);
+    };
+  }, [focusMode, gridImages.length]);
+
+  return (
+    <div className="relative min-h-screen bg-background text-foreground">
+      {/* Video Player Overlay */}
+      {showVideoPlayer && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 animate-fade-in">
+          <video
+            src="https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/1080/Big_Buck_Bunny_1080_10s_10MB.mp4"
+            controls
+            autoPlay
+            loop
+            className="w-full max-w-6xl h-auto aspect-video"
+          />
+          <Button
+            variant="ghost"
+            size="icon"
+            className="absolute top-4 right-4 text-white hover:text-white hover:bg-white/10 rounded-full"
+            onClick={() => setShowVideoPlayer(false)}
+          >
+            <X className="h-8 w-8" />
+          </Button>
+        </div>
+      )}
+
+      {/* Video Toggle Button */}
+      <Button
+        variant="secondary"
+        className="fixed top-6 right-6 z-40 rounded-full shadow-lg h-12 w-12"
+        onClick={() => setShowVideoPlayer(true)}
+        aria-label="Show video player"
+      >
+        <Video className="h-6 w-6" />
+      </Button>
+      
+      {/* Hero Carousel */}
+      <div className="h-screen w-full animate-fade-in">
+        <Carousel setApi={setCarouselApi} className="w-full h-full" opts={{loop: true}}>
+          <CarouselContent>
+            {carouselImages.map((image, index) => (
+              <CarouselItem key={index}>
+                <div className="relative h-screen w-full">
+                  <Image
+                    src={image.imageUrl}
+                    alt={image.description}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={image.imageHint}
+                    priority={index === 0}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                   <div className="absolute bottom-0 left-0 p-12 text-white">
+                        <h1 className="font-headline text-6xl font-bold">Virtual Try-On</h1>
+                        <p className="mt-2 text-2xl max-w-2xl">Step into the future of retail. Live at Cymbal.</p>
+                   </div>
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
+      </div>
+
+      {/* Grid Section */}
+      <section className="py-24 px-4 md:px-8 lg:px-16 bg-secondary">
+        <div className="max-w-7xl mx-auto">
+            <h2 className="font-headline text-4xl font-bold text-center mb-12">
+            Event Gallery
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {gridImages.map((image, index) => (
+                <Card
+                key={image.id}
+                className={cn(
+                    "overflow-hidden transition-all duration-500 ease-in-out border-0 shadow-lg hover:shadow-2xl",
+                    focusedGridItem === index && "scale-105 shadow-2xl z-20"
+                )}
+                >
+                <CardContent className="p-0">
+                    <div className="relative aspect-[3/4]">
+                    <Image
+                        src={image.imageUrl}
+                        alt={image.description}
+                        fill
+                        className="object-cover"
+                        data-ai-hint={image.imageHint}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    />
+                    </div>
+                </CardContent>
+                </Card>
+            ))}
+            </div>
+        </div>
+      </section>
+
+      {/* Focus Mode Switch */}
+      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-background/80 backdrop-blur-sm p-3 rounded-full shadow-lg border">
+        <div className="flex items-center space-x-3">
+          <Switch
+            id="focus-mode"
+            checked={focusMode}
+            onCheckedChange={setFocusMode}
+          />
+          <Label htmlFor="focus-mode" className="font-medium cursor-pointer">Focus Mode</Label>
+        </div>
+      </div>
+    </div>
+  );
+}
