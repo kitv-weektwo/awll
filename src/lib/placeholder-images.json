@@ -3,37 +3,37 @@
     {
       "id": "showcase-carousel-1",
       "description": "Model in stylish outfit",
-      "imageUrl": "https://picsum.photos/seed/c1/1920/1080",
+      "imageUrl": "https://picsum.photos/seed/c1/600/800",
       "imageHint": "fashion model"
     },
     {
       "id": "showcase-carousel-2",
       "description": "Close-up of a designer dress",
-      "imageUrl": "https://picsum.photos/seed/c2/1920/1080",
+      "imageUrl": "https://picsum.photos/seed/c2/600/800",
       "imageHint": "designer dress"
     },
     {
       "id": "showcase-carousel-3",
       "description": "Person trying on clothes in a store",
-      "imageUrl": "https://picsum.photos/seed/c3/1920/1080",
+      "imageUrl": "https://picsum.photos/seed/c3/600/800",
       "imageHint": "shopping clothes"
     },
     {
       "id": "showcase-carousel-4",
       "description": "Fashion runway show",
-      "imageUrl": "https://picsum.photos/seed/c4/1920/1080",
+      "imageUrl": "https://picsum.photos/seed/c4/600/800",
       "imageHint": "fashion runway"
     },
     {
       "id": "showcase-carousel-5",
       "description": "Detailed shot of fabric texture",
-      "imageUrl": "https://picsum.photos/seed/c5/1920/1080",
+      "imageUrl": "https://picsum.photos/seed/c5/600/800",
       "imageHint": "fabric texture"
     },
     {
       "id": "showcase-carousel-6",
       "description": "Abstract fashion art",
-      "imageUrl": "https://picsum.photos/seed/c6/1920/1080",
+      "imageUrl": "https://picsum.photos/seed/c6/600/800",
       "imageHint": "fashion art"
     },
     {

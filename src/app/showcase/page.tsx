@@ -1,4 +1,3 @@
-
 "use client";
 
 import * as React from "react";
@@ -22,13 +21,23 @@ export default function ShowcasePage() {
   const [focusMode, setFocusMode] = React.useState(false);
   const [focusedGridItem, setFocusedGridItem] = React.useState<number | null>(null);
   const [showVideoPlayer, setShowVideoPlayer] = React.useState(false);
+  const [selectedIndex, setSelectedIndex] = React.useState(0);
 
   const carouselImages = PlaceHolderImages.filter((img) => img.id.startsWith("showcase-carousel-"));
   const gridImages = PlaceHolderImages.filter((img) => img.id.startsWith("showcase-grid-"));
 
-  // Carousel autoplay
+  // Carousel autoplay and selected index tracking
   React.useEffect(() => {
     if (!carouselApi) return;
+
+    const onSelect = () => {
+      setSelectedIndex(carouselApi.selectedScrollSnap());
+    };
+
+    carouselApi.on("select", onSelect);
+    carouselApi.on("reInit", onSelect);
+    onSelect(); // Set initial index
+
     const interval = setInterval(() => {
       if (carouselApi.canScrollNext()) {
         carouselApi.scrollNext();
@@ -36,9 +45,16 @@ export default function ShowcasePage() {
         carouselApi.scrollTo(0);
       }
     }, 4000);
-    return () => clearInterval(interval);
+
+    return () => {
+      clearInterval(interval);
+      if (carouselApi) {
+        carouselApi.off("select", onSelect);
+        carouselApi.off("reInit", onSelect);
+      }
+    };
   }, [carouselApi]);
-  
+
   // Focus mode logic
   React.useEffect(() => {
     let interval: NodeJS.Timeout | undefined;
@@ -87,64 +103,107 @@ export default function ShowcasePage() {
       >
         <Video className="h-6 w-6" />
       </Button>
-      
-      {/* Hero Carousel */}
-      <div className="h-screen w-full animate-fade-in">
-        <Carousel setApi={setCarouselApi} className="w-full h-full" opts={{loop: true}}>
-          <CarouselContent>
-            {carouselImages.map((image, index) => (
-              <CarouselItem key={index}>
-                <div className="relative h-screen w-full">
-                  <Image
-                    src={image.imageUrl}
-                    alt={image.description}
-                    fill
-                    className="object-cover"
-                    data-ai-hint={image.imageHint}
-                    priority={index === 0}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                   <div className="absolute bottom-0 left-0 p-12 text-white">
-                        <h1 className="font-headline text-6xl font-bold">Virtual Try-On</h1>
-                        <p className="mt-2 text-2xl max-w-2xl">Step into the future of retail. Live at Cymbal.</p>
-                   </div>
-                </div>
-              </CarouselItem>
-            ))}
+
+      {/* Showcase Carousel */}
+      <section className="py-24 px-4 md:px-8 lg:px-16 overflow-hidden">
+        <div className="max-w-7xl mx-auto text-center mb-12">
+          <h1 className="font-headline text-5xl font-bold">Live Showcase</h1>
+          <p className="mt-2 text-xl text-muted-foreground">
+            See the latest virtual try-ons from our event.
+          </p>
+        </div>
+        <Carousel
+          setApi={setCarouselApi}
+          className="w-full"
+          opts={{
+            loop: true,
+            align: "center",
+            slidesToScroll: 1,
+          }}
+        >
+          <CarouselContent className="-ml-4">
+            {carouselImages.map((image, index) => {
+              const totalSlides = carouselImages.length;
+              const dist = Math.abs(selectedIndex - index);
+              const loopedDistance = Math.min(dist, totalSlides - dist);
+
+              let blurAmount = 0;
+              let scale = "scale-90";
+              if (loopedDistance === 0) {
+                blurAmount = 0;
+                scale = "scale-105 z-10"; // bring to front
+              } else if (loopedDistance === 1) {
+                blurAmount = 2;
+                scale = "scale-100";
+              } else if (loopedDistance === 2){
+                blurAmount = 4;
+                scale = "scale-95";
+              } else {
+                 blurAmount = 6;
+              }
+
+              return (
+                <CarouselItem
+                  key={image.id}
+                  className="basis-2/3 sm:basis-1/3 lg:basis-1/5 pl-4"
+                >
+                  <div className="p-1">
+                    <div
+                      className={cn(
+                        "relative aspect-[3/4] transition-all duration-500 ease-in-out transform",
+                        scale
+                      )}
+                      style={{
+                        filter: `blur(${blurAmount}px)`,
+                      }}
+                    >
+                      <Image
+                        src={image.imageUrl}
+                        alt={image.description}
+                        fill
+                        className="object-cover rounded-xl shadow-lg"
+                        data-ai-hint={image.imageHint}
+                        sizes="(max-width: 640px) 66vw, (max-width: 1024px) 33vw, 20vw"
+                      />
+                    </div>
+                  </div>
+                </CarouselItem>
+              );
+            })}
           </CarouselContent>
         </Carousel>
-      </div>
+      </section>
 
       {/* Grid Section */}
       <section className="py-24 px-4 md:px-8 lg:px-16 bg-secondary">
         <div className="max-w-7xl mx-auto">
-            <h2 className="font-headline text-4xl font-bold text-center mb-12">
+          <h2 className="font-headline text-4xl font-bold text-center mb-12">
             Event Gallery
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {gridImages.map((image, index) => (
-                <Card
+              <Card
                 key={image.id}
                 className={cn(
-                    "overflow-hidden transition-all duration-500 ease-in-out border-0 shadow-lg hover:shadow-2xl",
-                    focusedGridItem === index && "scale-105 shadow-2xl z-20"
+                  "overflow-hidden transition-all duration-500 ease-in-out border-0 shadow-lg hover:shadow-2xl",
+                  focusedGridItem === index && "scale-105 shadow-2xl z-20"
                 )}
-                >
+              >
                 <CardContent className="p-0">
-                    <div className="relative aspect-[3/4]">
+                  <div className="relative aspect-[3/4]">
                     <Image
-                        src={image.imageUrl}
-                        alt={image.description}
-                        fill
-                        className="object-cover"
-                        data-ai-hint={image.imageHint}
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      src={image.imageUrl}
+                      alt={image.description}
+                      fill
+                      className="object-cover"
+                      data-ai-hint={image.imageHint}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     />
-                    </div>
+                  </div>
                 </CardContent>
-                </Card>
+              </Card>
             ))}
-            </div>
+          </div>
         </div>
       </section>
 
@@ -156,7 +215,9 @@ export default function ShowcasePage() {
             checked={focusMode}
             onCheckedChange={setFocusMode}
           />
-          <Label htmlFor="focus-mode" className="font-medium cursor-pointer">Focus Mode</Label>
+          <Label htmlFor="focus-mode" className="font-medium cursor-pointer">
+            Focus Mode
+          </Label>
         </div>
       </div>
     </div>
