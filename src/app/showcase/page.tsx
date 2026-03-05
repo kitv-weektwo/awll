@@ -133,7 +133,7 @@ export default function ShowcasePage() {
                   itemClasses += ' scale-100 blur-0 z-10';
               } else if (wrapAroundDistance === 1) {
                   itemClasses += ' scale-90 blur-sm opacity-80';
-              } else {
+              } else if (wrapAroundDistance === 2) {
                   itemClasses += ' scale-75 blur-md opacity-60';
               } else {
                   itemClasses += ' scale-50 blur-lg opacity-40';
