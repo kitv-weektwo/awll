@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from "react";
@@ -25,6 +26,7 @@ export default function ShowcasePage() {
 
   const carouselImages = PlaceHolderImages.filter((img) => img.id.startsWith("showcase-carousel-"));
   const gridImages = PlaceHolderImages.filter((img) => img.id.startsWith("showcase-grid-"));
+  const totalCarouselItems = carouselImages.length;
 
   // Carousel autoplay and selected index tracking
   React.useEffect(() => {
@@ -115,20 +117,35 @@ export default function ShowcasePage() {
         </div>
         <Carousel
           setApi={setCarouselApi}
-          className="w-full"
+          className="w-full [&>div]:overflow-visible"
           opts={{
             loop: true,
             align: "center",
           }}
         >
           <CarouselContent className="h-[500px]">
-            {carouselImages.map((image, index) => (
+            {carouselImages.map((image, index) => {
+              const distance = Math.abs(selectedIndex - index);
+              const wrapAroundDistance = Math.min(distance, totalCarouselItems - distance);
+
+              let itemClasses = 'transition-all duration-500 ease-in-out transform-gpu';
+              if (wrapAroundDistance === 0) {
+                  itemClasses += ' scale-100 blur-0 z-10';
+              } else if (wrapAroundDistance === 1) {
+                  itemClasses += ' scale-90 blur-sm opacity-80';
+              } else {
+                  itemClasses += ' scale-75 blur-md opacity-60';
+              } else {
+                  itemClasses += ' scale-50 blur-lg opacity-40';
+              }
+
+              return (
               <CarouselItem
                 key={image.id}
                 className="basis-1/2 md:basis-1/3 lg:basis-1/5"
               >
                 <div className="p-1 h-full">
-                  <div className="relative w-full h-full rounded-xl overflow-hidden shadow-lg">
+                  <div className={cn("relative w-full h-full rounded-xl overflow-hidden shadow-lg", itemClasses)}>
                     <Image
                       src={image.imageUrl}
                       alt={image.description}
@@ -140,7 +157,8 @@ export default function ShowcasePage() {
                   </div>
                 </div>
               </CarouselItem>
-            ))}
+            );
+          })}
           </CarouselContent>
         </Carousel>
       </section>
