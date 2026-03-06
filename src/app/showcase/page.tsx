@@ -16,6 +16,7 @@ import { Switch } from "@/components/ui/switch";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Video, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { CymbalLogo } from "@/components/CymbalLogo";
 
 export default function ShowcasePage() {
   const [carouselApi, setCarouselApi] = React.useState<CarouselApi>();
@@ -110,20 +111,20 @@ export default function ShowcasePage() {
       {/* Showcase Carousel */}
       <section className="py-24 px-4 md:px-8 lg:px-16">
         <div className="max-w-7xl mx-auto text-center mb-12">
-          <h1 className="font-headline text-5xl font-bold">Live Showcase</h1>
-          <p className="mt-2 text-xl text-muted-foreground">
-            See the latest virtual try-ons from our event.
+          <CymbalLogo className="h-16 w-auto mx-auto" />
+          <p className="mt-4 text-xl text-muted-foreground">
+            Immerse yourself in the Virtual Try-On experience.
           </p>
         </div>
         <Carousel
           setApi={setCarouselApi}
-          className="w-full [&>div]:overflow-visible"
+          className="w-full"
           opts={{
             loop: true,
             align: "center",
           }}
         >
-          <CarouselContent className="h-[500px]">
+          <CarouselContent className="h-[500px] items-center">
             {carouselImages.map((image, index) => {
               const distance = Math.abs(selectedIndex - index);
               const wrapAroundDistance = Math.min(distance, totalCarouselItems - distance);
@@ -133,19 +134,20 @@ export default function ShowcasePage() {
                   itemClasses += ' scale-100 blur-0 z-10';
               } else if (wrapAroundDistance === 1) {
                   itemClasses += ' scale-90 blur-sm opacity-80';
-              } else if (wrapAroundDistance === 2) {
-                  itemClasses += ' scale-75 blur-md opacity-60';
               } else {
-                  itemClasses += ' scale-50 blur-lg opacity-40';
+                  itemClasses += ' scale-75 blur-md opacity-60';
               }
 
               return (
               <CarouselItem
                 key={image.id}
-                className="basis-1/2 md:basis-1/3 lg:basis-1/5"
+                className={cn(
+                  "basis-1/2 md:basis-1/3 lg:basis-1/5",
+                  itemClasses
+                  )}
               >
                 <div className="p-1 h-full">
-                  <div className={cn("relative w-full h-full rounded-xl overflow-hidden shadow-lg", itemClasses)}>
+                  <div className={cn("relative w-full h-full rounded-xl overflow-hidden shadow-lg")}>
                     <Image
                       src={image.imageUrl}
                       alt={image.description}
