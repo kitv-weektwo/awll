@@ -15,7 +15,6 @@ import { Switch } from "@/components/ui/switch";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Video, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { GoogleCloudLogo } from "@/components/ui/google-cloud-logo";
 
 export default function ShowcasePage() {
   const [carouselApi, setCarouselApi] = React.useState<CarouselApi>();
@@ -89,11 +88,6 @@ export default function ShowcasePage() {
           </Button>
         </div>
       )}
-
-      {/* Google Cloud Logo */}
-      <div className="fixed top-6 right-6 z-40">
-        <GoogleCloudLogo className="w-36" />
-      </div>
 
       {/* Video Toggle Button */}
       <Button
