@@ -15,6 +15,7 @@ import { Switch } from "@/components/ui/switch";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Video, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { GoogleCloudLogo } from "@/components/ui/google-cloud-logo";
 
 export default function ShowcasePage() {
   const [carouselApi, setCarouselApi] = React.useState<CarouselApi>();
@@ -89,10 +90,15 @@ export default function ShowcasePage() {
         </div>
       )}
 
+      {/* Google Cloud Logo */}
+      <div className="fixed top-6 right-6 z-40">
+        <GoogleCloudLogo className="w-36" />
+      </div>
+
       {/* Video Toggle Button */}
       <Button
         variant="secondary"
-        className="fixed top-6 right-6 z-40 rounded-full shadow-lg h-12 w-12"
+        className="fixed top-6 left-6 z-40 rounded-full shadow-lg h-12 w-12"
         onClick={() => setShowVideoPlayer(true)}
         aria-label="Show video player"
       >
