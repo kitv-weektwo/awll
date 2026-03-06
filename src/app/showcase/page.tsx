@@ -1,4 +1,3 @@
-
 "use client";
 
 import * as React from "react";
@@ -116,7 +115,7 @@ export default function ShowcasePage() {
             align: "center",
           }}
         >
-          <CarouselContent className="-ml-4 items-end">
+          <CarouselContent className="-ml-4 items-center">
             {carouselImages.map((image, index) => {
               const circularDistance = Math.min(Math.abs(current - index), count - Math.abs(current - index));
               
