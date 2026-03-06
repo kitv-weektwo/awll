@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from "react";
@@ -21,14 +22,23 @@ export default function ShowcasePage() {
   const [focusMode, setFocusMode] = React.useState(false);
   const [focusedGridItem, setFocusedGridItem] = React.useState<number | null>(null);
   const [showVideoPlayer, setShowVideoPlayer] = React.useState(false);
+  const [current, setCurrent] = React.useState(0);
+  const [count, setCount] = React.useState(0);
 
   const carouselImages = PlaceHolderImages.filter((img) => img.id.startsWith("showcase-carousel-"));
   const gridImages = PlaceHolderImages.filter((img) => img.id.startsWith("showcase-grid-"));
 
-  // Carousel autoplay
+  // Carousel state and autoplay
   React.useEffect(() => {
     if (!carouselApi) return;
 
+    setCount(carouselApi.scrollSnapList().length);
+    setCurrent(carouselApi.selectedScrollSnap());
+
+    carouselApi.on("select", () => {
+      setCurrent(carouselApi.selectedScrollSnap());
+    });
+    
     const interval = setInterval(() => {
       if (document.hidden) return;
       if (carouselApi.canScrollNext()) {
@@ -106,26 +116,37 @@ export default function ShowcasePage() {
             align: "center",
           }}
         >
-          <CarouselContent>
-            {carouselImages.map((image) => (
-              <CarouselItem
-                key={image.id}
-                className="md:basis-1/3 lg:basis-1/5"
-              >
-                <div className="p-1 h-full">
-                  <div className={cn("relative w-full h-[400px] rounded-xl overflow-hidden shadow-lg")}>
-                    <Image
-                      src={image.imageUrl}
-                      alt={image.description}
-                      fill
-                      className="object-cover"
-                      data-ai-hint={image.imageHint}
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 33vw, 20vw"
-                    />
+          <CarouselContent className="-ml-4">
+            {carouselImages.map((image, index) => {
+              const circularDistance = Math.min(Math.abs(current - index), count - Math.abs(current - index));
+
+              return (
+                <CarouselItem
+                  key={`${image.id}-${index}`}
+                  className={cn(
+                    "md:basis-1/3 lg:basis-1/5 pl-4 transition-all duration-500 ease-in-out",
+                    {
+                      "scale-100 blur-0 opacity-100": circularDistance === 0,
+                      "scale-90 blur-sm opacity-80": circularDistance === 1,
+                      "scale-75 blur-md opacity-60": circularDistance >= 2,
+                    }
+                  )}
+                >
+                  <div className="p-1 h-full">
+                    <div className={cn("relative w-full h-[400px] rounded-xl overflow-hidden shadow-lg")}>
+                      <Image
+                        src={image.imageUrl}
+                        alt={image.description}
+                        fill
+                        className="object-cover"
+                        data-ai-hint={image.imageHint}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 33vw, 20vw"
+                      />
+                    </div>
                   </div>
-                </div>
-              </CarouselItem>
-            ))}
+                </CarouselItem>
+              );
+            })}
           </CarouselContent>
         </Carousel>
       </section>
