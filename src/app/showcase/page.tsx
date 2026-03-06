@@ -116,24 +116,24 @@ export default function ShowcasePage() {
             align: "center",
           }}
         >
-          <CarouselContent className="-ml-4 items-end">
+          <CarouselContent className="-ml-4 items-center">
             {carouselImages.map((image, index) => {
               const circularDistance = Math.min(Math.abs(current - index), count - Math.abs(current - index));
               
-              let imageContainerClasses = "relative w-full rounded-xl overflow-hidden transition-all duration-500 ease-in-out";
+              let imageContainerClasses = "relative w-full h-[450px] rounded-xl overflow-hidden transition-all duration-500 ease-in-out";
               let zIndexClass = "";
 
               if (circularDistance === 0) {
-                // Center item: largest, sharpest, most prominent shadow
-                imageContainerClasses += " h-[450px] shadow-2xl";
+                // Center item: sharpest, most prominent shadow
+                imageContainerClasses += " shadow-2xl";
                 zIndexClass = "z-30";
               } else if (circularDistance === 1) {
-                // Adjacent items: smaller, slightly blurred
-                imageContainerClasses += " h-[400px] shadow-lg blur-sm opacity-90";
+                // Adjacent items: slightly blurred
+                imageContainerClasses += " shadow-lg blur-sm opacity-90";
                 zIndexClass = "z-20";
               } else {
-                // Outer items: smallest, most blurred
-                imageContainerClasses += " h-[350px] shadow-md blur-md opacity-70";
+                // Outer items: most blurred
+                imageContainerClasses += " shadow-md blur-md opacity-70";
                 zIndexClass = "z-10";
               }
 
