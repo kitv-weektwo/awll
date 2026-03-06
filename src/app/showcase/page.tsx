@@ -116,24 +116,37 @@ export default function ShowcasePage() {
             align: "center",
           }}
         >
-          <CarouselContent className="-ml-4">
+          <CarouselContent className="-ml-4 items-center">
             {carouselImages.map((image, index) => {
               const circularDistance = Math.min(Math.abs(current - index), count - Math.abs(current - index));
+              
+              let imageContainerClasses = "relative w-full rounded-xl overflow-hidden transition-all duration-500 ease-in-out";
+              let zIndexClass = "";
+
+              if (circularDistance === 0) {
+                // Center item: largest, sharpest, most prominent shadow
+                imageContainerClasses += " h-[450px] shadow-2xl";
+                zIndexClass = "z-30";
+              } else if (circularDistance === 1) {
+                // Adjacent items: smaller, slightly blurred
+                imageContainerClasses += " h-[400px] shadow-lg blur-sm opacity-90";
+                zIndexClass = "z-20";
+              } else {
+                // Outer items: smallest, most blurred
+                imageContainerClasses += " h-[350px] shadow-md blur-md opacity-70";
+                zIndexClass = "z-10";
+              }
 
               return (
                 <CarouselItem
                   key={`${image.id}-${index}`}
                   className={cn(
-                    "md:basis-1/3 lg:basis-1/5 pl-4 transition-all duration-500 ease-in-out",
-                    {
-                      "scale-100 blur-0 opacity-100": circularDistance === 0,
-                      "scale-90 blur-sm opacity-80": circularDistance === 1,
-                      "scale-75 blur-md opacity-60": circularDistance >= 2,
-                    }
+                    "md:basis-1/3 lg:basis-1/5 pl-4",
+                    zIndexClass,
                   )}
                 >
-                  <div className="p-1 h-full">
-                    <div className={cn("relative w-full h-[400px] rounded-xl overflow-hidden shadow-lg")}>
+                  <div className="p-1">
+                    <div className={cn(imageContainerClasses)}>
                       <Image
                         src={image.imageUrl}
                         alt={image.description}
