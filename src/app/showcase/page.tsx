@@ -21,23 +21,13 @@ export default function ShowcasePage() {
   const [focusMode, setFocusMode] = React.useState(false);
   const [focusedGridItem, setFocusedGridItem] = React.useState<number | null>(null);
   const [showVideoPlayer, setShowVideoPlayer] = React.useState(false);
-  const [selectedIndex, setSelectedIndex] = React.useState(0);
 
   const carouselImages = PlaceHolderImages.filter((img) => img.id.startsWith("showcase-carousel-"));
   const gridImages = PlaceHolderImages.filter((img) => img.id.startsWith("showcase-grid-"));
-  const totalCarouselItems = carouselImages.length;
 
-  // Carousel autoplay and selected index tracking
+  // Carousel autoplay
   React.useEffect(() => {
     if (!carouselApi) return;
-
-    const onSelect = () => {
-      setSelectedIndex(carouselApi.selectedScrollSnap());
-    };
-
-    carouselApi.on("select", onSelect);
-    carouselApi.on("reInit", onSelect);
-    onSelect(); // Set initial index
 
     const interval = setInterval(() => {
       if (document.hidden) return;
@@ -48,13 +38,7 @@ export default function ShowcasePage() {
       }
     }, 4000);
 
-    return () => {
-      clearInterval(interval);
-      if (carouselApi) {
-        carouselApi.off("select", onSelect);
-        carouselApi.off("reInit", onSelect);
-      }
-    };
+    return () => clearInterval(interval);
   }, [carouselApi]);
 
   // Focus mode logic
@@ -122,45 +106,26 @@ export default function ShowcasePage() {
             align: "center",
           }}
         >
-          <CarouselContent className="h-[500px] items-center">
-            {carouselImages.map((image, index) => {
-              const distance = Math.abs(selectedIndex - index);
-              const wrapAroundDistance = Math.min(distance, totalCarouselItems - distance);
-
-              let itemClasses = 'transition-all duration-500 ease-in-out transform-gpu';
-              if (wrapAroundDistance === 0) {
-                  itemClasses += ' scale-100 blur-0 z-10';
-              } else if (wrapAroundDistance === 1) {
-                  itemClasses += ' scale-90 blur-sm opacity-80';
-              } else if (wrapAroundDistance === 2) {
-                  itemClasses += ' scale-75 blur-md opacity-60';
-              } else {
-                  itemClasses += ' scale-50 blur-lg opacity-40';
-              }
-
-              return (
+          <CarouselContent>
+            {carouselImages.map((image) => (
               <CarouselItem
                 key={image.id}
-                className={cn(
-                  "basis-1/2 md:basis-1/3 lg:basis-1/5",
-                  itemClasses
-                  )}
+                className="md:basis-1/3 lg:basis-1/5"
               >
                 <div className="p-1 h-full">
-                  <div className={cn("relative w-full h-full rounded-xl overflow-hidden shadow-lg")}>
+                  <div className={cn("relative w-full h-[400px] rounded-xl overflow-hidden shadow-lg")}>
                     <Image
                       src={image.imageUrl}
                       alt={image.description}
                       fill
                       className="object-cover"
                       data-ai-hint={image.imageHint}
-                      sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 33vw, 20vw"
                     />
                   </div>
                 </div>
               </CarouselItem>
-            );
-          })}
+            ))}
           </CarouselContent>
         </Carousel>
       </section>
