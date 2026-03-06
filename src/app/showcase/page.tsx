@@ -116,7 +116,7 @@ export default function ShowcasePage() {
             align: "center",
           }}
         >
-          <CarouselContent className="-ml-4 items-center">
+          <CarouselContent className="-ml-4 items-end">
             {carouselImages.map((image, index) => {
               const circularDistance = Math.min(Math.abs(current - index), count - Math.abs(current - index));
               
