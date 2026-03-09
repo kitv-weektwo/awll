@@ -5,25 +5,31 @@
 
 @layer base {
   :root {
-    --background: 200 25% 96%;
+    --background: 140 20% 98.5%; 
     --foreground: 210 17% 22%;
     --card: 0 0% 100%;
     --card-foreground: 210 17% 22%;
     --popover: 0 0% 100%;
     --popover-foreground: 210 17% 22%;
-    --primary: 200 22% 41%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
+    /* --primary: 200 22% 41%;
+    --primary-foreground: 210 40% 98%; */
+    --primary: 142 52% 43%; 
+    --primary-foreground: 0 0% 100%;
+    /* --secondary: 210 40% 96.1%; */
+    --secondary: 135 25% 95%;
     --secondary-foreground: 222.2 47.4% 11.2%;
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 229 71% 66%;
-    --accent-foreground: 210 40% 98%;
+    /* --accent: 229 71% 66%;
+    --accent-foreground: 210 40% 98%; */
+    --accent: 142 52% 43%; 
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 200 15% 85%;
     --input: 200 15% 90%;
-    --ring: 229 71% 66%;
+    /* --ring: 229 71% 66%; */
+    --ring: 142 52% 43%;
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
     --chart-3: 197 37% 24%;
@@ -40,14 +46,18 @@
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
   .dark {
-    --background: 210 17% 10%;
-    --foreground: 210 40% 98%;
+    /* --background: 210 17% 10%;
+    --foreground: 210 40% 98%; */
+    --background: 140 15% 5%; /* Dark forest green background */
+    --foreground: 140 10% 98%;
     --card: 210 17% 12%;
     --card-foreground: 210 40% 98%;
     --popover: 210 17% 12%;
     --popover-foreground: 210 40% 98%;
-    --primary: 200 22% 51%;
-    --primary-foreground: 210 40% 98%;
+    /* --primary: 200 22% 51%;
+    --primary-foreground: 210 40% 98%; */
+    --primary: 142 60% 50%; /* Brighter Google Green for dark mode */
+    --primary-foreground: 0 0% 100%;
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
     --muted: 217.2 32.6% 17.5%;

@@ -10,9 +10,17 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
-        headline: ['Space Grotesk', 'sans-serif'],
+        // body: ['Inter', 'sans-serif'],
+        // headline: ['Space Grotesk', 'sans-serif'],
+        // code: ['monospace'],
+        sans: ['var(--font-google-sans)', 'sans-serif'],
+        headline: ['var(--font-google-sans)', 'sans-serif'],
+        body: ['var(--font-google-sans)', 'sans-serif'],
         code: ['monospace'],
+      },
+      backgroundImage: {
+        // Adding your specific logo arc gradient for easy use
+        'logo-arc': 'linear-gradient(135deg, #B2DBB9 0%, #FDE8A7 100%)',
       },
       colors: {
         background: 'hsl(var(--background))',

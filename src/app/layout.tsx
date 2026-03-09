@@ -1,9 +1,20 @@
 import type { Metadata } from 'next';
+import localFont from "next/font/local";
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
+// Configure the local font
+const googleSans = localFont({
+  src: [
+    { path: 'fonts/GoogleSans-Regular.ttf', weight: '400', style: 'normal' },
+    { path: 'fonts/GoogleSans-Medium.ttf', weight: '500', style: 'normal' },
+    { path: 'fonts/GoogleSans-Bold.ttf', weight: '700', style: 'normal' },
+  ],
+  variable: '--font-google-sans',
+});
+
 export const metadata: Metadata = {
-  title: 'Cymbal Retail Virtual Try-On',
+  title: 'Cymbal Activewear Virtual Try-On',
   description: 'An immersive virtual try-on experience.',
 };
 
@@ -13,13 +24,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
-      </head>
-      <body className="font-body min-h-screen bg-background text-foreground">
+    <html lang="en" className={googleSans.variable}>
+      <body className="font-sans min-h-screen bg-background text-foreground">
         {children}
         <Toaster />
       </body>

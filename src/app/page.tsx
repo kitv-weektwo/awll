@@ -13,7 +13,7 @@ export default function Home() {
           Welcome to the future of fashion. Choose your experience below to begin.
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-6 sm:flex-row">
-          <Button asChild size="lg" className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg transform hover:scale-105 transition-transform">
+          <Button asChild size="lg" className="w-full sm:w-auto shadow-lg transform hover:scale-105 transition-all">
             <Link href="/audience">
               Audience View
               <ArrowRight className="ml-2 h-5 w-5" />
